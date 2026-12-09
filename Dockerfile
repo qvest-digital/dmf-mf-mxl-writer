@@ -7,7 +7,7 @@
 # policy and the patch series applied on top.
 
 # renovate: datasource=docker depName=ghcr.io/qvest-digital/go-mxl-builder
-ARG GO_MXL_TAG=1.1.0-rc.18
+ARG GO_MXL_TAG=1.1.0-rc.20
 
 # MXL_SRC and MXL_REF are the repository and commit named in go-mxl's
 # .github/libmxl.version at GO_MXL_TAG.
@@ -31,7 +31,7 @@ ARG MONITORING_REF=449f446ca2ce341e3a885bce6c204fe071870253
 # libnvnmos.so links its own dependencies statically and is built on the Debian
 # release the go-mxl images are; it does not link libmxl. The image carries its
 # own SBOM fragment: NvNmos with its patches and the conan packages it links.
-ARG NVNMOS_IMAGE=ghcr.io/qvest-digital/dmf-mf-mxl-compositor/nvnmos:36fb7db9b5616a26f77164de735c15171e01aaed-da92b698@sha256:30cc0e9a24386451dce224dbcc143891a7ee05f09e838db9aee357bd3f43018c
+ARG NVNMOS_IMAGE=ghcr.io/qvest-digital/dmf-mf-mxl-compositor/nvnmos:36fb7db9b5616a26f77164de735c15171e01aaed-794c85ad@sha256:b99fc231b39ca0e14017a47d280bdd8dba8f436f44c25b386e37af10e62d59ed
 
 FROM ${NVNMOS_IMAGE} AS nvnmos
 
