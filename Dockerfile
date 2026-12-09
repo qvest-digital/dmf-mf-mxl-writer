@@ -46,10 +46,19 @@ ARG MONITORING_REF
 # image's vcpkg ports in classic mode, in a layer of its own that only a new
 # GO_MXL_TAG rebuilds. What this image builds from source is recorded with
 # sbom.sh in the RUN that builds it, as /opt/mxl-writer/share/sbom/; CI merges
-# that into the image SBOM, which lists none of it otherwise.
+# that into the image SBOM, which lists none of it otherwise. The same RUN
+# collects its license texts under /opt/mxl-writer/share/licenses/<component>/,
+# which the runtime image ships as /usr/share/licenses/: the binaries link it
+# statically. vcpkg-* helper ports run only at build time and are left out.
 COPY sbom.sh /tmp/sbom.sh
 RUN /root/vcpkg/vcpkg install "opentelemetry-cpp[otlp-http]" --x-install-root=/opt/otel \
- && sh /tmp/sbom.sh vcpkg /opt/mxl-writer/share/sbom/opentelemetry-cpp.cdx.json /opt/otel
+ && sh /tmp/sbom.sh vcpkg /opt/mxl-writer/share/sbom/opentelemetry-cpp.cdx.json /opt/otel \
+ && for f in /opt/otel/x64-linux/share/*/copyright; do \
+      port=$(basename "$(dirname "$f")"); \
+      case $port in vcpkg-*) continue ;; esac; \
+      mkdir -p "/opt/mxl-writer/share/licenses/$port"; \
+      cp "$f" "/opt/mxl-writer/share/licenses/$port/"; \
+    done
 
 WORKDIR /src
 COPY patches/ /patches/
@@ -62,15 +71,22 @@ RUN git clone "${MXL_SRC}" . \
  && git checkout "${MXL_REF}" \
  && git apply /patches/*.patch \
  && sh /tmp/sbom.sh git /opt/mxl-writer/share/sbom/mxl-writer.cdx.json \
-      mxl-tools . /patches/*.patch
+      mxl-tools . /patches/*.patch \
+ && mkdir -p /opt/mxl-writer/share/licenses/mxl-tools \
+ && cp -r LICENSE.txt LICENSES /opt/mxl-writer/share/licenses/mxl-tools/
 RUN git clone https://github.com/marquies/libmxl-monitoring.git libmxl-monitoring \
  && git -C libmxl-monitoring checkout "${MONITORING_REF}" \
  && sh /tmp/sbom.sh git /opt/mxl-writer/share/sbom/mxl-writer.cdx.json \
       libmxl-monitoring libmxl-monitoring \
+ && mkdir -p /opt/mxl-writer/share/licenses/libmxl-monitoring \
+ && cp libmxl-monitoring/LICENSE /opt/mxl-writer/share/licenses/libmxl-monitoring/ \
  && echo 'add_subdirectory(libmxl-monitoring)' >> CMakeLists.txt
 
 # go-mxl-builder ships vcpkg with stduuid + spdlog + fmt + libfabric
-# already provisioned; reuse its toolchain rather than re-fetching.
+# already provisioned; reuse its toolchain rather than re-fetching. The ports
+# the configure step installs into build/vcpkg_installed/ are compiled into
+# the tools as well; go-mxl records them in the libmxl SBOM the base image
+# carries, and their license texts are collected here.
 RUN cmake -S . -B build \
         -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
@@ -78,6 +94,12 @@ RUN cmake -S . -B build \
         -DMXL_MONITORING_OTLP=ON \
         -DCMAKE_PREFIX_PATH=/opt/otel/x64-linux \
         -DCMAKE_TOOLCHAIN_FILE=/root/vcpkg/scripts/buildsystems/vcpkg.cmake \
+    && for f in build/vcpkg_installed/x64-linux/share/*/copyright; do \
+         port=$(basename "$(dirname "$f")"); \
+         case $port in vcpkg-*) continue ;; esac; \
+         mkdir -p "/opt/mxl-writer/share/licenses/$port"; \
+         cp "$f" "/opt/mxl-writer/share/licenses/$port/"; \
+       done \
     && cmake --build build --target mxl-gst-testsrc mxl-info -j
 
 # The flow definition mxl-gst-testsrc hands to libmxl, which stores it as
@@ -142,6 +164,7 @@ COPY --from=nvnmos /opt/nvnmos/lib/libnvnmos.so /usr/local/lib/
 RUN ldconfig
 COPY --from=nvnmos /opt/nvnmos/share/sbom/ /opt/nvnmos/share/sbom/
 COPY --from=build /opt/mxl-writer/share/sbom/ /opt/mxl-writer/share/sbom/
+COPY --from=build /opt/mxl-writer/share/licenses/ /usr/share/licenses/
 
 # Flow definition template the producer script substitutes per-flow UUIDs
 # into before handing the rendered JSON to mxl-gst-testsrc -v. Path
