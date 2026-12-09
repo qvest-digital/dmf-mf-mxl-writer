@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.0-rc.23](https://github.com/qvest-digital/dmf-mf-mxl-writer/compare/v1.0.0-rc.22...v1.0.0-rc.23) (2026-12-09)
+
+
+### Bug Fixes
+
+* **image:** run on go-mxl 1.1.0-rc.20 ([0e24394](https://github.com/qvest-digital/dmf-mf-mxl-writer/commit/0e24394460d5a3fb3c9bce918bc3798d6fd0bf35))
+* **image:** take libnvnmos linked against zlib 1.4 ([0e24394](https://github.com/qvest-digital/dmf-mf-mxl-writer/commit/0e24394460d5a3fb3c9bce918bc3798d6fd0bf35))
+
+
+### Continuous Integration
+
+* release with the DMF Access app token ([#56](https://github.com/qvest-digital/dmf-mf-mxl-writer/issues/56)) ([b54f545](https://github.com/qvest-digital/dmf-mf-mxl-writer/commit/b54f54566897308132dc642f168798f75e1a860f))
+
 ## [1.0.0-rc.22](https://github.com/qvest-digital/dmf-mf-mxl-writer/compare/v1.0.0-rc.21...v1.0.0-rc.22) (2026-11-23)
 
 
