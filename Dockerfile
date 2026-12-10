@@ -31,7 +31,7 @@ ARG MONITORING_REF=449f446ca2ce341e3a885bce6c204fe071870253
 # libnvnmos.so links its own dependencies statically and is built on the Debian
 # release the go-mxl images are; it does not link libmxl. The image carries its
 # own SBOM fragment: NvNmos with its patches and the conan packages it links.
-ARG NVNMOS_IMAGE=ghcr.io/qvest-digital/dmf-mf-mxl-compositor/nvnmos:36fb7db9b5616a26f77164de735c15171e01aaed-794c85ad@sha256:b99fc231b39ca0e14017a47d280bdd8dba8f436f44c25b386e37af10e62d59ed
+ARG NVNMOS_IMAGE=ghcr.io/qvest-digital/dmf-mf-mxl-compositor/nvnmos:36fb7db9b5616a26f77164de735c15171e01aaed-82c53cd1@sha256:6c8237a99db73ea35ebd85e0af8e70dbc1e2ececde1114633aadd17f4810b54e
 
 FROM ${NVNMOS_IMAGE} AS nvnmos
 
@@ -163,6 +163,7 @@ COPY --from=build /src/build/tools/mxl-writer-nmos/mxl-writer-nmos     /usr/bin/
 COPY --from=nvnmos /opt/nvnmos/lib/libnvnmos.so /usr/local/lib/
 RUN ldconfig
 COPY --from=nvnmos /opt/nvnmos/share/sbom/ /opt/nvnmos/share/sbom/
+COPY --from=nvnmos /opt/nvnmos/share/licenses/ /opt/nvnmos/share/licenses/
 COPY --from=build /opt/mxl-writer/share/sbom/ /opt/mxl-writer/share/sbom/
 COPY --from=build /opt/mxl-writer/share/licenses/ /usr/share/licenses/
 
