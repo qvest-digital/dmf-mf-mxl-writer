@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-rc.24](https://github.com/qvest-digital/dmf-mf-mxl-writer/compare/v1.0.0-rc.23...v1.0.0-rc.24) (2026-12-10)
+
+
+### Bug Fixes
+
+* **image:** ship license texts of statically linked components ([#59](https://github.com/qvest-digital/dmf-mf-mxl-writer/issues/59)) ([da55585](https://github.com/qvest-digital/dmf-mf-mxl-writer/commit/da55585e59960837a83b8f2e062cb7a290ac12af))
+
 ## [1.0.0-rc.23](https://github.com/qvest-digital/dmf-mf-mxl-writer/compare/v1.0.0-rc.22...v1.0.0-rc.23) (2026-12-09)
 
 
