@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-rc.25](https://github.com/qvest-digital/dmf-mf-mxl-writer/compare/v1.0.0-rc.24...v1.0.0-rc.25) (2026-12-11)
+
+
+### Bug Fixes
+
+* **image:** run on go-mxl 1.1.0-rc.21 ([#61](https://github.com/qvest-digital/dmf-mf-mxl-writer/issues/61)) ([981b5f5](https://github.com/qvest-digital/dmf-mf-mxl-writer/commit/981b5f5022f64f2133ff85c6670d4aee701992ef))
+
 ## [1.0.0-rc.24](https://github.com/qvest-digital/dmf-mf-mxl-writer/compare/v1.0.0-rc.23...v1.0.0-rc.24) (2026-12-10)
 
 
